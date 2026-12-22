@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="utf-8"?>
+<configuration>
+  <startup>
+    <supportedRuntime version="v4.0" sku=".NETFramework,Version=v4.6.2" />
+  </startup>
+  <!-- Plantilla sin credenciales. Guarde la personalización en privado/App.config. -->
+  <appSettings>
+    <add key="OracleConnectionString" value="" />
+    <add key="USUARIO" value="" />
+    <add key="PASSWORD" value="" />
+    <add key="SID" value="" />
+    <add key="ClientID" value="" />
+    <add key="ClientIDPord" value="" />
+    <add key="IdentityProvider" value="" />
+    <add key="IdentityProviderPord" value="" />
+    <add key="APISanbox" value="" />
+    <add key="APIProd" value="" />
+    <add key="CallBackURL" value="" />
+    <add key="URLMensaje" value="" />
+    <add key="UID" value="" />
+    <add key="PWD" value="" />
+    <add key="LoggerPath" value="C:\NaviusPrueba\Logs\" />
+    <add key="WindowsEventLog" value="true" />
+    <add key="XMLFilesOutputPath" value="C:\NaviusPrueba\Documentos\" />
+    <add key="Ruta_Bitacora" value="C:\NaviusPrueba\Logs\" />
+    <add key="ClientSettingsProvider.ServiceUri" value="" />
+    <add key="URL" value="" />
+    <add key="Reporte" value="C:\NaviusPrueba\Reportes\" />
+    <add key="Certificado" value="C:\NaviusPrueba\Certificados\" />
+    <add key="PIN" value="" />
+    <add key="PDF" value="C:\NaviusPrueba\Documentos\" />
+    <add key="RespaldoXML" value="" />
+    <add key="RespaldoPDF" value="" />
+    <add key="Intervalo" value="10" />
+    <add key="Impresora" value="" />
+    <add key="Imprime" value="N" />
+    <add key="Copias" value="1" />
+    <add key="CopiasDev" value="1" />
+    <add key="TipDev" value="TQ" />
+    <add key="pcopia" value="1" />
+    <add key="ImpDev" value="" />
+    <add key="ServidorCorreo" value="" />
+    <add key="SSLCorreo" value="true" />
+    <add key="UsuarioCorreo" value="" />
+    <add key="PasswordCorreo" value="" />
+    <add key="PuertoCorreo" value="587" />
+    <add key="AsuntoCorreo" value="Comprobante de prueba" />
+    <add key="MensajeCorreo" value="Comprobante de prueba adjunto." />
+    <add key="CIAS" value="" />
+    <add key="RUTA_CXP" value="" />
+    <add key="RUTA_ARCHIVOSCXP" value="" />
+    <add key="CallBackURLCXP" value="" />
+    <add key="AsuntoCorreoCXP" value="" />
+    <add key="MensajeCorreoCXP" value="" />
+  </appSettings>
+  <runtime>
+    <assemblyBinding xmlns="urn:schemas-microsoft-com:asm.v1">
+      <dependentAssembly>
+        <assemblyIdentity name="Newtonsoft.Json" publicKeyToken="30ad4fe6b2a6aeed" culture="neutral" />
+        <bindingRedirect oldVersion="0.0.0.0-10.0.0.0" newVersion="10.0.0.0" />
+      </dependentAssembly>
+      <dependentAssembly>
+        <assemblyIdentity name="System.Diagnostics.DiagnosticSource" publicKeyToken="cc7b13ffcd2ddd51" culture="neutral" />
+        <bindingRedirect oldVersion="0.0.0.0-4.0.1.0" newVersion="4.0.1.0" />
+      </dependentAssembly>
+      <dependentAssembly>
+        <assemblyIdentity name="Microsoft.IdentityModel.Tokens" publicKeyToken="31bf3856ad364e35" culture="neutral" />
+        <bindingRedirect oldVersion="0.0.0.0-5.2.0.0" newVersion="5.2.0.0" />
+      </dependentAssembly>
+      <dependentAssembly>
+        <assemblyIdentity name="Microsoft.Owin.Security" publicKeyToken="31bf3856ad364e35" culture="neutral" />
+        <bindingRedirect oldVersion="0.0.0.0-4.0.0.0" newVersion="4.0.0.0" />
+      </dependentAssembly>
+      <dependentAssembly>
+        <assemblyIdentity name="Microsoft.Owin" publicKeyToken="31bf3856ad364e35" culture="neutral" />
+        <bindingRedirect oldVersion="0.0.0.0-4.0.0.0" newVersion="4.0.0.0" />
+      </dependentAssembly>
+    </assemblyBinding>
+  </runtime>
+  <system.web>
+    <membership defaultProvider="ClientAuthenticationMembershipProvider">
+      <providers>
+        <add name="ClientAuthenticationMembershipProvider" type="System.Web.ClientServices.Providers.ClientFormsAuthenticationMembershipProvider, System.Web.Extensions, Version=4.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35" serviceUri="" />
+      </providers>
+    </membership>
+    <roleManager defaultProvider="ClientRoleProvider" enabled="true">
+      <providers>
+        <add name="ClientRoleProvider" type="System.Web.ClientServices.Providers.ClientRoleProvider, System.Web.Extensions, Version=4.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35" serviceUri="" cacheTimeout="86400" />
+      </providers>
+    </roleManager>
+  </system.web>
+</configuration>

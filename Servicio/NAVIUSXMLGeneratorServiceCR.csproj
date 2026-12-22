@@ -1,0 +1,49 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net462</TargetFramework>
+    <LangVersion>7.3</LangVersion>
+    <OutputType>WinExe</OutputType>
+    <StartupObject>NAVIUSXMLGeneratorService.Program</StartupObject>
+    <Platforms>x64</Platforms>
+    <PlatformTarget>x64</PlatformTarget>
+    <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
+    <RootNamespace>NAVIUSXMLGeneratorService</RootNamespace>
+    <AssemblyName>NAVIUSXMLGeneratorServiceCR</AssemblyName>
+    <AutoGenerateBindingRedirects>false</AutoGenerateBindingRedirects>
+    <AutomaticallyUseReferenceAssemblyPackages>false</AutomaticallyUseReferenceAssemblyPackages>
+    <Privado>$(MSBuildThisFileDirectory)../privado/</Privado>
+    <AppConfig>App.config.example</AppConfig>
+    <AppConfig Condition="Exists('$(Privado)App.config')">$(Privado)App.config</AppConfig>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NETFramework.ReferenceAssemblies.net462" Version="[1.0.3]" PrivateAssets="all" />
+    <!-- ODP.NET no administrado. Preferir la copia local del cliente Oracle de 64 bits. -->
+    <Reference Include="Oracle.DataAccess" Condition="Exists('$(Privado)lib/Oracle.DataAccess.dll')">
+      <HintPath>$(Privado)lib/Oracle.DataAccess.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <PackageReference Include="odp.net.x64" Version="[112.3.20]" Condition="!Exists('$(Privado)lib/Oracle.DataAccess.dll')"
+                      PrivateAssets="all" ExcludeAssets="runtime" />
+    <Reference Include="System.Configuration" />
+    <Reference Include="System.Configuration.Install" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.Net.Http" />
+    <Reference Include="System.Security" />
+    <Reference Include="System.ServiceProcess" />
+    <Reference Include="System.Web.Extensions" />
+    <Reference Include="System.Windows.Forms" />
+    <Reference Include="System.Xml" />
+    <Reference Include="$(Privado)lib/*.dll" Exclude="$(Privado)lib/Oracle.DataAccess.dll">
+      <Private>true</Private>
+    </Reference>
+    <EmbeddedResource Include="$(Privado)Incrustados/*.rpt;$(Privado)Incrustados/*.resources">
+      <LogicalName>%(Filename)%(Extension)</LogicalName>
+      <Link>Incrustados/%(Filename)%(Extension)</Link>
+    </EmbeddedResource>
+  </ItemGroup>
+  <Target Name="ComprobarFD" BeforeTargets="PrepareForBuild" Condition="'$(DesignTimeBuild)' != 'true'">
+    <Error Condition="!Exists('$(Privado)lib/FirmaXadesNet.dll') Or !Exists('$(Privado)Incrustados/NAVIUSXMLGeneratorServiceCR.fact.rpt')"
+           Text="Faltan archivos locales. Desde la raíz ejecute dotnet run --project herramientas/PrepararFD -- RUTA_A_FD.zip" />
+  </Target>
+</Project>
