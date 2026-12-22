@@ -35,10 +35,39 @@
     <Reference Include="System.Web.Extensions" />
     <Reference Include="System.Windows.Forms" />
     <Reference Include="System.Xml" />
-    <Reference Include="$(Privado)lib/*.dll" Exclude="$(Privado)lib/Oracle.DataAccess.dll">
+    <!-- Enumerar los archivos evita cargar DLL o plantillas ajenas a esta versión. -->
+    <LibreriaFD Include="$(Privado)lib/BouncyCastle.Crypto.dll" />
+    <LibreriaFD Include="$(Privado)lib/CrystalDecisions.CrystalReports.Engine.dll" />
+    <LibreriaFD Include="$(Privado)lib/CrystalDecisions.ReportAppServer.ClientDoc.dll" />
+    <LibreriaFD Include="$(Privado)lib/CrystalDecisions.ReportAppServer.CommLayer.dll" />
+    <LibreriaFD Include="$(Privado)lib/CrystalDecisions.ReportAppServer.CommonControls.dll" />
+    <LibreriaFD Include="$(Privado)lib/CrystalDecisions.ReportAppServer.CommonObjectModel.dll" />
+    <LibreriaFD Include="$(Privado)lib/CrystalDecisions.ReportAppServer.Controllers.dll" />
+    <LibreriaFD Include="$(Privado)lib/CrystalDecisions.ReportAppServer.CubeDefModel.dll" />
+    <LibreriaFD Include="$(Privado)lib/CrystalDecisions.ReportAppServer.DataDefModel.dll" />
+    <LibreriaFD Include="$(Privado)lib/CrystalDecisions.ReportAppServer.DataSetConversion.dll" />
+    <LibreriaFD Include="$(Privado)lib/CrystalDecisions.ReportAppServer.ObjectFactory.dll" />
+    <LibreriaFD Include="$(Privado)lib/CrystalDecisions.ReportAppServer.Prompting.dll" />
+    <LibreriaFD Include="$(Privado)lib/CrystalDecisions.ReportAppServer.ReportDefModel.dll" />
+    <LibreriaFD Include="$(Privado)lib/CrystalDecisions.ReportAppServer.XmlSerialize.dll" />
+    <LibreriaFD Include="$(Privado)lib/CrystalDecisions.ReportSource.dll" />
+    <LibreriaFD Include="$(Privado)lib/CrystalDecisions.Shared.dll" />
+    <LibreriaFD Include="$(Privado)lib/FirmaXadesNet.dll" />
+    <LibreriaFD Include="$(Privado)lib/Microsoft.Xades.dll" />
+    <LibreriaFD Include="$(Privado)lib/Newtonsoft.Json.dll" />
+    <LibreriaFD Include="$(Privado)lib/System.Net.Http.Formatting.dll" />
+    <LibreriaFD Include="$(Privado)lib/ThoughtWorks.QRCode.dll" />
+    <LibreriaFD Include="$(Privado)lib/stdole.dll" />
+    <Reference Include="@(LibreriaFD)">
       <Private>true</Private>
     </Reference>
-    <EmbeddedResource Include="$(Privado)Incrustados/*.rpt;$(Privado)Incrustados/*.resources">
+    <RecursoFD Include="$(Privado)Incrustados/NAVIUSXMLGeneratorService.NAVIUSXMLFECR.resources" />
+    <RecursoFD Include="$(Privado)Incrustados/NAVIUSXMLGeneratorService.ProjectInstaller.resources" />
+    <RecursoFD Include="$(Privado)Incrustados/NAVIUSXMLGeneratorServiceCR.devs.rpt" />
+    <RecursoFD Include="$(Privado)Incrustados/NAVIUSXMLGeneratorServiceCR.fact.rpt" />
+    <RecursoFD Include="$(Privado)Incrustados/NAVIUSXMLGeneratorServiceCR.vendevTiquete.rpt" />
+    <RecursoFD Include="$(Privado)Incrustados/NAVIUSXMLGeneratorServiceCR.venfdigiTiquete.rpt" />
+    <EmbeddedResource Include="@(RecursoFD)">
       <LogicalName>%(Filename)%(Extension)</LogicalName>
       <Link>Incrustados/%(Filename)%(Extension)</Link>
     </EmbeddedResource>
@@ -50,7 +79,10 @@
     <Compile Include="../Versiones/CRnew/ExoneracionType.cs" Link="Modelos/ExoneracionType.cs" />
   </ItemGroup>
   <Target Name="ComprobarFD" BeforeTargets="PrepareForBuild" Condition="'$(DesignTimeBuild)' != 'true'">
-    <Error Condition="!Exists('$(Privado)lib/FirmaXadesNet.dll') Or !Exists('$(Privado)Incrustados/NAVIUSXMLGeneratorServiceCR.fact.rpt')"
-           Text="Faltan archivos locales. Desde la raíz ejecute dotnet run --project herramientas/PrepararFD -- RUTA_A_FD.zip" />
+    <ItemGroup>
+      <EntradaFD Include="@(LibreriaFD);@(RecursoFD)" />
+    </ItemGroup>
+    <Error Condition="!Exists('%(EntradaFD.Identity)')"
+           Text="Falta %(EntradaFD.Filename)%(EntradaFD.Extension). Desde la raíz ejecute dotnet run --project herramientas/PrepararFD -- RUTA_A_FD.zip" />
   </Target>
 </Project>
