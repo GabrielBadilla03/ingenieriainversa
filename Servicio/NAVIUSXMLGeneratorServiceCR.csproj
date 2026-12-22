@@ -85,4 +85,10 @@
     <Error Condition="!Exists('%(EntradaFD.Identity)')"
            Text="Falta %(EntradaFD.Filename)%(EntradaFD.Extension). Desde la raíz ejecute dotnet run --project herramientas/PrepararFD -- RUTA_A_FD.zip" />
   </Target>
+  <!-- Al retirar la copia privada, la plantilla puede ser más antigua que el
+       .exe.config de una compilación anterior. Evitar que sobrevivan esos valores. -->
+  <Target Name="ActualizarConfiguracionFD" AfterTargets="CopyFilesToOutputDirectory"
+          Condition="'$(DesignTimeBuild)' != 'true'">
+    <Copy SourceFiles="$(AppConfig)" DestinationFiles="$(TargetPath).config" SkipUnchangedFiles="false" />
+  </Target>
 </Project>
