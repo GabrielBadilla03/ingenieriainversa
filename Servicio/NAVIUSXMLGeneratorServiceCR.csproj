@@ -5,6 +5,7 @@
     <OutputType>WinExe</OutputType>
     <StartupObject>NAVIUSXMLGeneratorService.Program</StartupObject>
     <Platforms>x64</Platforms>
+    <Configurations>Debug;Release;CRnew</Configurations>
     <PlatformTarget>x64</PlatformTarget>
     <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
     <RootNamespace>NAVIUSXMLGeneratorService</RootNamespace>
@@ -41,6 +42,12 @@
       <LogicalName>%(Filename)%(Extension)</LogicalName>
       <Link>Incrustados/%(Filename)%(Extension)</Link>
     </EmbeddedResource>
+  </ItemGroup>
+  <!-- Versión del 28 de agosto. Se aísla en otra configuración y otra carpeta de salida. -->
+  <ItemGroup Condition="'$(Configuration)' == 'CRnew'">
+    <Compile Remove="NAVIUSXMLFECR.cs;Modelos/ExoneracionType.cs" />
+    <Compile Include="../Versiones/CRnew/NAVIUSXMLFECR.cs" Link="NAVIUSXMLFECR.cs" />
+    <Compile Include="../Versiones/CRnew/ExoneracionType.cs" Link="Modelos/ExoneracionType.cs" />
   </ItemGroup>
   <Target Name="ComprobarFD" BeforeTargets="PrepareForBuild" Condition="'$(DesignTimeBuild)' != 'true'">
     <Error Condition="!Exists('$(Privado)lib/FirmaXadesNet.dll') Or !Exists('$(Privado)Incrustados/NAVIUSXMLGeneratorServiceCR.fact.rpt')"
