@@ -424,3 +424,29 @@ FodyWeavers.xsd
 
 # Official VS Code C# Dev Kit Extension exclusion
 #*.lscache
+
+# Los archivos de la instalación y de operación quedan en el equipo local.
+/privado/
+*.zip
+*.rar
+*.exe
+*.dll
+*.pdb
+*.rpt
+*.resources
+*.p12
+*.pfx
+*.pem
+*.key
+*.cer
+*.crt
+*.InstallLog
+*.InstallState
+*.config
+*.Config
+*.log
+*.xml
+*.pdf
+*.env*
+*.bak
+output.PNG
