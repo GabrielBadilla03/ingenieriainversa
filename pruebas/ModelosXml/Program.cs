@@ -64,4 +64,13 @@ Verificar((decimal?)conCero.Element("ImpuestoAsumidoEmisorFabrica") == 0m
     && conCero.Elements().TakeLast(4).Select(e => e.Name.LocalName)
         .SequenceEqual(new[] { "Impuesto", "ImpuestoAsumidoEmisorFabrica", "ImpuestoNeto", "MontoTotalLinea" }),
     "Cero explícito y orden de impuestos");
+// Reproducción de la asignación observada en LoadValuesToND. No invoca Oracle.
+// El comprobante del caso general se rellenó directamente, a diferencia de esta ruta.
+var auxiliar = new DetalleServicioType { LineaDetalle = detalle };
+var nota = new NotaDebitoElectronica { Clave = "PRUEBA" };
+Verificar(Serializar(nota).Element("DetalleServicio") == null,
+    "Nota de débito sin líneas cuando solo se llena el auxiliar");
+nota.DetalleServicio = auxiliar.LineaDetalle;
+Verificar(Serializar(nota).Descendants("LineaDetalle").Count() == 1,
+    "Nota de débito con líneas asignadas al comprobante");
 Console.WriteLine($"{total} comprobaciones correctas.");
